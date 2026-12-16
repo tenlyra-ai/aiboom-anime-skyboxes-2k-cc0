@@ -1,0 +1,30 @@
+{
+  "pack_id": "aiboom-anime-skyboxes-2k-cc0",
+  "version": "1.0.0",
+  "total_skyboxes": 20,
+  "total_2k_files": 40,
+  "total_png_mb": 45.63,
+  "total_webp_mb": 3.21,
+  "avg_seam_mae_before": 4.96,
+  "avg_seam_mae_after": 1.11,
+  "zips": {
+    "webp": {
+      "filename": "aiboom-anime-skyboxes-2k-webp-web-v1.0.0.zip",
+      "bytes": 5600924,
+      "mb": 5.34,
+      "files": 29
+    },
+    "png": {
+      "filename": "aiboom-anime-skyboxes-2k-png-unity-blender-v1.0.0.zip",
+      "bytes": 50099871,
+      "mb": 47.78,
+      "files": 29
+    },
+    "complete": {
+      "filename": "aiboom-anime-skyboxes-2k-complete-png-webp-v1.0.0.zip",
+      "bytes": 53469938,
+      "mb": 50.99,
+      "files": 49
+    }
+  }
+}

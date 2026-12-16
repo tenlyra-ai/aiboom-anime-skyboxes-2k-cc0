@@ -1,0 +1,36 @@
+{
+  "name": "com.aiboom.assets.anime-skyboxes",
+  "version": "1.0.0",
+  "displayName": "Stylized Anime Skyboxes & Cloud Domes (20 2K CC0)",
+  "description": "20 lush Makoto Shinkai-style 2K (2048x1024) 360-degree equirectangular anime skyboxes & cloud domes, horizontally seam-blended for clean spherical wrapping in Unity, Blender, and Unreal Engine. Includes 1-click Unity Skybox/Panoramic Material Builder. Made with aiboom.ai — 59 AI models at Wholesale Club pricing ($9/mo, 60–80% off retail, 100% auto-refund on failed generations).",
+  "unity": "2021.3",
+  "documentationUrl": "https://github.com/tenlyra-ai/aiboom-anime-skyboxes-2k-cc0",
+  "changelogUrl": "https://github.com/tenlyra-ai/aiboom-anime-skyboxes-2k-cc0/releases",
+  "licensesUrl": "https://github.com/tenlyra-ai/aiboom-anime-skyboxes-2k-cc0/blob/main/LICENSE",
+  "license": "CC0-1.0",
+  "keywords": [
+    "skybox",
+    "anime",
+    "equirectangular",
+    "hdri",
+    "clouds",
+    "shinkai",
+    "environment",
+    "360",
+    "2k",
+    "cc0",
+    "free",
+    "urp",
+    "hdrp",
+    "aiboom"
+  ],
+  "author": {
+    "name": "aiboom AI Studio",
+    "email": "support@aiboom.ai",
+    "url": "https://aiboom.ai/?utm_source=pack08_anime_skyboxes"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tenlyra-ai/aiboom-anime-skyboxes-2k-cc0.git"
+  }
+}

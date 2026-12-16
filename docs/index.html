@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20 2K Stylized Anime Skyboxes &amp; Cloud Domes (Equirectangular 2:1 — CC0-1.0) | aiboom.ai</title>
+  <meta name="description" content="20 Makoto Shinkai-style 2K (2048x1024) 360-degree equirectangular anime skyboxes & cloud domes. Seam-blended for Blender, Unity, Unreal Engine & Three.js. 100% CC0 Public Domain." />
+  <meta property="og:title" content="20 2K Stylized Anime Skyboxes & Cloud Domes (CC0-1.0)" />
+  <meta property="og:description" content="Horizontally seam-blended 2048x1024 360 equirectangular anime skyboxes for Blender, Unity & Unreal. Free CC0 pack made with aiboom.ai." />
+  <meta property="og:image" content="cover_1920x1080.png" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F8FAFC;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent: #2563EB;
+      --accent-dark: #1D4ED8;
+      --accent-soft: #EFF6FF;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1380px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 16px 0; flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      text-decoration: none; color: var(--text); font-weight: 700; font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 9px;
+      border: 2px solid var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+    .badge {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+      padding: 4px 10px; border-radius: var(--radius-pill);
+      background: var(--surface); border: 1px solid var(--border); color: var(--text-secondary);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: inherit; font-size: 15px; font-weight: 600;
+      padding: 10px 18px; border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong); background: var(--bg); color: var(--text);
+      text-decoration: none; cursor: pointer; transition: all 0.16s ease;
+    }
+    .btn:hover { background: var(--surface); border-color: var(--text); }
+    .btn-primary { background: var(--text); color: #FFFFFF; border-color: var(--text); }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .btn-accent { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    .btn-accent:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+    .hero { padding: 56px 0 36px; border-bottom: 1px solid var(--border); }
+    .hero-top { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 36px; align-items: end; }
+    @media (max-width: 960px) { .hero-top { grid-template-columns: 1fr; } }
+    .hero h1 {
+      font-size: clamp(34px, 4.4vw, 52px); font-weight: 800;
+      letter-spacing: -0.035em; line-height: 1.08; margin-bottom: 18px;
+    }
+    .hero p.lead { font-size: 19px; color: var(--text-secondary); max-width: 740px; margin-bottom: 24px; }
+    .attribution-box {
+      padding: 18px 22px; border-radius: var(--radius-md);
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 15px; color: var(--text-secondary); line-height: 1.5;
+    }
+    .attribution-box a { color: var(--accent); font-weight: 700; text-decoration: none; }
+    .attribution-box a:hover { text-decoration: underline; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .stat-card { padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--bg); }
+    .stat-val { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+    .stat-lbl { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+    .downloads-strip { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+    .controls { padding: 28px 0 22px; display: flex; flex-direction: column; gap: 16px; }
+    .controls-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab {
+      font-family: inherit; font-size: 15px; font-weight: 600;
+      padding: 9px 16px; border-radius: var(--radius-pill);
+      border: 1px solid var(--border); background: var(--bg); color: var(--text-secondary);
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .tab:hover { border-color: var(--border-strong); color: var(--text); }
+    .tab.active { background: var(--text); color: #FFFFFF; border-color: var(--text); }
+    .search-input {
+      font-family: inherit; font-size: 15px; padding: 10px 16px;
+      border-radius: var(--radius-pill); border: 1px solid var(--border-strong);
+      background: var(--bg); color: var(--text); width: 290px; outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .count-note { font-size: 14px; color: var(--text-muted); font-weight: 500; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+      gap: 24px;
+      padding-bottom: 64px;
+    }
+    @media (max-width: 500px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--bg);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+    .thumb-wrap {
+      position: relative;
+      background: var(--surface);
+      aspect-ratio: 2 / 1;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .thumb-wrap img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.35s ease;
+    }
+    .card:hover .thumb-wrap img { transform: scale(1.03); }
+    .pill-right {
+      position: absolute; top: 12px; right: 12px;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+      padding: 4px 10px; border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.94); color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .pill-left {
+      position: absolute; top: 12px; left: 12px;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+      padding: 4px 9px; border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.8); color: #FFFFFF;
+    }
+    .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-cat { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+    .card-title { font-size: 18px; font-weight: 700; color: var(--text); line-height: 1.3; }
+    .card-meta { font-family: var(--font-mono); font-size: 12.5px; color: var(--text-muted); }
+    .card-actions { margin-top: auto; padding-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-sm {
+      font-size: 13px; padding: 7px 12px; border-radius: 10px;
+      font-weight: 600; text-decoration: none; cursor: pointer;
+      border: 1px solid var(--border-strong); background: var(--bg); color: var(--text);
+      font-family: inherit; transition: all 0.14s ease;
+    }
+    .btn-sm:hover { background: var(--surface); border-color: var(--text); }
+    .btn-sm-primary { background: var(--text); color: #FFFFFF; border-color: var(--text); }
+    .btn-sm-primary:hover { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+
+    /* Interactive 360 Panorama Lightbox */
+    .modal {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 24px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: #FFFFFF; border-radius: 22px; max-width: 1180px; width: 100%;
+      max-height: 92vh; overflow: auto;
+      box-shadow: 0 32px 80px rgba(15, 23, 42, 0.25);
+      display: flex; flex-direction: column;
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 24px; border-bottom: 1px solid var(--border); gap: 16px; flex-wrap: wrap;
+    }
+    .pano-stage {
+      position: relative; width: 100%; height: 480px;
+      background-color: #0F172A;
+      background-repeat: repeat-x;
+      background-size: auto 100%;
+      cursor: grab; user-select: none; overflow: hidden;
+    }
+    .pano-stage:active { cursor: grabbing; }
+    .pano-hud {
+      position: absolute; bottom: 14px; left: 16px; right: 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      pointer-events: none;
+    }
+    .pano-chip {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.94); color: var(--text);
+      padding: 6px 12px; border-radius: var(--radius-pill);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+      border: 1px solid var(--border);
+    }
+    .seam-line {
+      position: absolute; top: 0; bottom: 0; width: 2px;
+      background: rgba(37, 99, 235, 0.9);
+      pointer-events: none; display: none;
+    }
+    .seam-line.visible { display: block; }
+    .modal-foot {
+      padding: 20px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start;
+    }
+    @media (max-width: 820px) { .modal-foot { grid-template-columns: 1fr; } }
+    .code-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px;
+      font-family: var(--font-mono); font-size: 12px; color: var(--text);
+      overflow-x: auto; white-space: pre-wrap;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 56px;
+      color: var(--text-muted); font-size: 15px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 200;
+      background: var(--text); color: #FFFFFF; padding: 12px 18px;
+      border-radius: 12px; font-size: 14px; font-weight: 600;
+      opacity: 0; transform: translateY(10px); transition: all 0.2s ease; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark"><span class="brand-dot"></span></span>
+        <span>aiboom Anime Skyboxes 2K</span>
+        <span class="badge">CC0-1.0 FREE</span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn" href="https://github.com/tenlyra-ai/aiboom-anime-skyboxes-2k-cc0" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="btn" href="https://github.com/tenlyra-ai/aiboom-anime-skyboxes-2k-cc0/releases/tag/v1.0.0" target="_blank" rel="noopener">Download ZIPs (v1.0.0)</a>
+        <a class="btn btn-accent" href="https://aiboom.ai/?utm_source=pack08_anime_skyboxes" target="_blank" rel="noopener">Generate Custom Skyboxes</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>20 2K Stylized Anime Skyboxes &amp; Cloud Domes</h1>
+          <p class="lead">
+            Lush Makoto Shinkai-style 360° equirectangular (<code>2048x1024</code>, <code>2:1</code>) anime sky domes — horizontally seam-blended across <code>0° / 360°</code> for Blender World Environment, Unity Skybox/Panoramic, Unreal Engine 5, and Three.js.
+          </p>
+          <div class="attribution-box">
+            Made with <a href="https://aiboom.ai/?utm_source=pack08_anime_skyboxes" target="_blank" rel="noopener">aiboom.ai</a> — 59 AI models at Wholesale Club pricing (<code>$9/mo</code>, 60–80% off retail, 100% auto-refund on failed generations). Includes Unity UPM <code>package.json</code> (<code>com.aiboom.assets.anime-skyboxes</code>) + 1-click Blender &amp; Unity setup scripts.
+          </div>
+          <div class="downloads-strip" id="downloadStrip"></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-val">20</div>
+            <div class="stat-lbl">Equirectangular Domes</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">2048x1024</div>
+            <div class="stat-lbl">Seamless 360° (2:1)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">CC0</div>
+            <div class="stat-lbl">Unity + Blender + UE5</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="controls-row">
+        <div class="tabs" id="catTabs"></div>
+        <input class="search-input" id="searchInput" type="search" placeholder="Search golden, aurora, sakura, night..." />
+      </div>
+      <div class="count-note" id="countNote">Showing 20 of 20 equirectangular anime skyboxes — click any dome to drag-pan 360° seamlessly</div>
+    </section>
+
+    <section class="grid" id="galleryGrid"></section>
+  </main>
+
+  <div class="modal" id="lightbox" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div class="card-cat" id="modalCat"></div>
+          <h2 id="modalTitle" style="font-size:22px;line-height:1.25;"></h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="btn-sm" id="toggleAutoPan">Auto-Pan: ON</button>
+          <button class="btn-sm" id="jumpSeam">Jump to 0°/360° Seam</button>
+          <a class="btn-sm btn-sm-primary" id="modalDownloadWebp" download>Download 2K WebP</a>
+          <button class="btn-sm" id="closeModal">Close (Esc)</button>
+        </div>
+      </div>
+      <div class="pano-stage" id="panoStage">
+        <div class="pano-hud">
+          <span class="pano-chip" id="yawReadout">Drag horizontally to pan 360° • Yaw: 0°</span>
+          <span class="pano-chip" id="seamReadout">2048x1024 • Seamless 360° Wrap</span>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:6px;">Scene Description &amp; Wrap Metrics</div>
+          <p id="modalScene" style="font-size:15px;color:var(--text-secondary);margin-bottom:10px;"></p>
+          <div id="modalMeta" class="card-meta"></div>
+        </div>
+        <div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:6px;">Three.js / WebGL Quick Loader</div>
+          <pre class="code-box" id="modalCode"></pre>
+          <button class="btn-sm" id="copyCode" style="margin-top:8px;">Copy Three.js Snippet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <footer class="container">
+    <div>Dedicated to the Public Domain under <strong>CC0 1.0 Universal</strong> — Unity UPM package <code>com.aiboom.assets.anime-skyboxes</code>.</div>
+    <div>Made with <a href="https://aiboom.ai/?utm_source=pack08_anime_skyboxes" target="_blank" rel="noopener">aiboom.ai</a> — 59 AI models ($9/mo Wholesale Club)</div>
+  </footer>
+
+  <script>
+    const MANIFEST = {"pack_id": "aiboom-anime-skyboxes-2k-cc0", "version": "1.0.0", "title": "20 2K Stylized Anime Skyboxes & Cloud Domes (Equirectangular 2:1 — CC0-1.0)", "license": "CC0-1.0", "unity_package": "com.aiboom.assets.anime-skyboxes", "generator": "aiboom.ai (Nano Banana 3, 2K -> 2048x1024 Equirectangular 2:1)", "attribution_url": "https://aiboom.ai/?utm_source=pack08_anime_skyboxes", "total_skyboxes": 20, "total_2k_files": 40, "categories": [{"id": "01_Golden_Hour_Cumulus", "label": "Golden Hour Cumulus", "description": "Towering sunset cumulonimbus clouds, crimson cirrus domes, peach anvil clouds, and golden crepuscular rays."}, {"id": "02_Summer_Midday_Skies", "label": "Summer Midday Skies", "description": "Crisp azure Makoto Shinkai summer clouds, cobalt high-altitude cirrus, turquoise afternoon skies, and radiant zenith halos."}, {"id": "03_Sakura_Dawn_And_Pastel", "label": "Sakura Dawn & Pastel", "description": "Pastel sakura morning skies, rose-gold sunrise mist, apricot-mint twilight, and opalescent dawn domes."}, {"id": "04_Starry_Night_And_Aurora", "label": "Starry Night & Aurora", "description": "Vivid starry Tokyo Milky Way domes, emerald-violet aurora borealis mountain twilight, silver full moon, and meteor showers."}, {"id": "05_Cyberpunk_Storm_And_Twilight", "label": "Cyberpunk Storm & Twilight", "description": "Neon magenta-cyan cyberpunk thunderheads, electric violet rainstorms, cobalt-amber twilight oceans, and post-rain teal clearings."}], "skyboxes": [{"id": 1, "category": "01_Golden_Hour_Cumulus", "category_label": "Golden Hour Cumulus", "slug": "shinkai_golden_cumulus_towers", "name": "Shinkai Golden Cumulus Towers", "width": 2048, "height": 1024, "aspect": "2:1", "tags": ["sunset", "golden-hour", "cumulus", "shinkai", "ocean"], "scene": "Towering sunlit golden-amber and apricot cumulus cloud castles glowing vibrantly against a deep turquoise-to-magenta sunset sky dome, shimmering calm golden ocean horizon reflection below.", "job_id": "g_e015cdd39f145369e6dd38e4", "seam_mae_before": 8.09, "seam_mae_after": 1.08, "png_bytes": 2420559, "png_mb": 2.31, "webp_bytes": 218560, "webp_kb": 213.4, "webp_path": "assets/webp/01_Golden_Hour_Cumulus/shinkai_golden_cumulus_towers.webp", "preview_path": "previews/01_Golden_Hour_Cumulus/shinkai_golden_cumulus_towers.webp"}, {"id": 2, "category": "01_Golden_Hour_Cumulus", "category_label": "Golden Hour Cumulus", "slug": "crimson_afterglow_cirrus", "name": "Crimson Afterglow Cirrus Dome", "width": 2048, "height": 1024, "aspect": "2:1", "tags": ["sunset", "crimson", "cirrus", "afterglow", "twilight"], "scene": "Sweeping painterly crimson, tangerine, and rose-violet wispy cirrus clouds radiating across a warm twilight sky dome above a low misty distant purple horizon line and tranquil glowing water.", "job_id": "g_851372a1bd5bf655da16c0ba", "seam_mae_before": 8.6, "seam_mae_after": 1.06, "png_bytes": 2454975, "png_mb": 2.34, "webp_bytes": 160106, "webp_kb": 156.4, "webp_path": "assets/webp/01_Golden_Hour_Cumulus/crimson_afterglow_cirrus.webp", "preview_path": "previews/01_Golden_Hour_Cumulus/crimson_afterglow_cirrus.webp"}, {"id": 3, "category": "01_Golden_Hour_Cumulus", "category_label": "Golden Hour Cumulus", "slug": "peach_violet_anvil_clouds", "name": "Peach & Violet Anvil Clouds", "width": 2048, "height": 1024, "aspect": "2:1", "tags": ["sunset", "peach", "violet", "anvil", "pastel"], "scene": "Monumental pastel peach and warm coral sunset anvil clouds with luminous gold rim lighting floating in a serene periwinkle-to-lavender evening sky dome above calm glassy horizon mist.", "job_id": "g_ed6cec6cdc214a592639c1f0", "seam_mae_before": 2.27, "seam_mae_after": 0.98, "png_bytes": 2262408, "png_mb": 2.16, "webp_bytes": 122080, "webp_kb": 119.2, "webp_path": "assets/webp/01_Golden_Hour_Cumulus/peach_violet_anvil_clouds.webp", "preview_path": "previews/01_Golden_Hour_Cumulus/peach_violet_anvil_clouds.webp"}, {"id": 4, "category": "01_Golden_Hour_Cumulus", "category_label": "Golden Hour Cumulus", "slug": "sunbeam_cloud_sea_sunset", "name": "Sunbeam Cloud Sea Sunset", "width": 2048, "height": 1024, "aspect": "2:1", "tags": ["sunset", "godrays", "cloud-sea", "golden", "aerial"], "scene": "Magical endless sea of glowing golden-cream clouds filling the lower hemisphere below the horizon with dramatic warm crepuscular sunbeams fanning upward into a deep cobalt-and-amber zenith dome.", "job_id": "g_ec73cb435ae116193a9c5bcf", "seam_mae_before": 11.03, "seam_mae_after": 1.3, "png_bytes": 2633681, "png_mb": 2.51, "webp_bytes": 226162, "webp_kb": 220.9, "webp_path": "assets/webp/01_Golden_Hour_Cumulus/sunbeam_cloud_sea_sunset.webp", "preview_path": "previews/01_Golden_Hour_Cumulus/sunbeam_cloud_sea_sunset.webp"}, {"id": 5, "category": "02_Summer_Midday_Skies", "category_label": "Summer Midday Skies", "slug": "azure_summer_cumulonimbus", "name": "Azure Summer Cumulonimbus", "width": 2048, "height": 1024, "aspect": "2:1", "tags": ["summer", "daytime", "azure", "cumulonimbus", "shinkai"], "scene": "Iconic Makoto Shinkai crisp summer midday azure sky dome with colossal bright ivory-white thunderhead cumulonimbus towers, soft cool teal-blue shaded cloud undersides, bright shimmering coastal horizon haze.", "job_id": "g_b061bd2eba2434ec5eea080b", "seam_mae_before": 15.26, "seam_mae_after": 1.09, "png_bytes": 2357223, "png_mb": 2.25, "webp_bytes": 195052, "webp_kb": 190.5, "webp_path": "assets/webp/02_Summer_Midday_Skies/azure_summer_cumulonimbus.webp", "preview_path": "previews/02_Summer_Midday_Skies/azure_summer_cumulonimbus.webp"}, {"id": 6, "category": "02_Summer_Midday_Skies", "category_label": "Summer Midday Skies", "slug": "cobalt_high_altitude_wisps", "name": "Cobalt High-Altitude Wisps", "width": 2048, "height": 1024, "aspect": "2:1", "tags": ["summer", "cobalt", "cirrus", "clear", "midday"], "scene": "Deep vivid cerulean zenith fading smoothly to crystal pale cyan horizon with delicate wind-swept painterly cirrus feathers and scattered puffy bright white fair-weather clouds over calm sunlit sea mist.", "job_id": "g_f29bb171eba1b4969ecdeb2c", "seam_mae_before": 2.68, "seam_mae_after": 1.19, "png_bytes": 2267486, "png_mb": 2.16, "webp_bytes": 147632, "webp_kb": 144.2, "webp_path": "assets/webp/02_Summer_Midday_Skies/cobalt_high_altitude_wisps.webp", "preview_path": "previews/02_Summer_Midday_Skies/cobalt_high_altitude_wisps.webp"}, {"id": 7, "category": "02_Summer_Midday_Skies", "category_label": "Summer Midday Skies", "slug": "breezy_turquoise_cloud_ring", "name": "Breezy Turquoise Cloud Ring", "width": 2048, "height": 1024, "aspect": "2:1", "tags": ["summer", "turquoise", "rpg", "bright", "day"], "scene": "Bright sunlit turquoise-blue anime summer sky ringed evenly along the distant horizon with soft layered white cumulus cloud banks and sparkling atmospheric clarity over tranquil bright horizon haze.", "job_id": "g_b9566706725c4c38db11573d", "seam_mae_before": 2.82, "seam_mae_after": 1.04, "png_bytes": 2256539, "png_mb": 2.15, "webp_bytes": 157220, "webp_kb": 153.5, "webp_path": "assets/webp/02_Summer_Midday_Skies/breezy_turquoise_cloud_ring.webp", "preview_path": "previews/02_Summer_Midday_Skies/breezy_turquoise_cloud_ring.webp"}, {"id": 8, "category": "02_Summer_Midday_Skies", "category_label": "Summer Midday Skies", "slug": "radiant_zenith_halo_clouds", "name": "Radiant Zenith Halo Clouds", "width": 2048, "height": 1024, "aspect": "2:1", "tags": ["summer", "sunlit", "halo", "sapphire", "bright"], "scene": "Luminous midday summer sky dome with a radiant soft solar halo glow filtering between sculptural sunlit pearl-white cumulus billows and brilliant sapphire upper atmosphere above calm sunlit sea haze.", "job_id": "g_da20f8890c82d085551e4d11", "seam_mae_before": 2.8, "seam_mae_after": 0.97, "png_bytes": 2196887, "png_mb": 2.1, "webp_bytes": 159538, "webp_kb": 155.8, "webp_path": "assets/webp/02_Summer_Midday_Skies/radiant_zenith_halo_clouds.webp", "preview_path": "previews/02_Summer_Midday_Skies/radiant_zenith_halo_clouds.webp"}, {"id": 9, "category": "03_Sakura_Dawn_And_Pastel", "category_label": "Sakura Dawn & Pastel", "slug": "pastel_sakura_morning_dawn", "name": "Pastel Sakura Morning Dawn", "width": 2048, "height": 1024, "aspect": "2:1", "tags": ["sakura", "dawn", "pink", "pastel", "morning"], "scene": "Dreamy pastel cherry-blossom pink, soft peach, and baby-blue early morning dawn sky dome with delicate glowing cotton-candy anime clouds and soft misty rose horizon reflection.", "job_id": "g_40d77ea04b508eb1e3707b48", "seam_mae_before": 3.15, "seam_mae_after": 0.9, "png_bytes": 2189775, "png_mb": 2.09, "webp_bytes": 143662, "webp_kb": 140.3, "webp_path": "assets/webp/03_Sakura_Dawn_And_Pastel/pastel_sakura_morning_dawn.webp", "preview_path": "previews/03_Sakura_Dawn_And_Pastel/pastel_sakura_morning_dawn.webp"}, {"id": 10, "category": "03_Sakura_Dawn_And_Pastel", "category_label": "Sakura Dawn & Pastel", "slug": "rose_gold_sunrise_mist", "name": "Rose-Gold Sunrise Mist", "width": 2048, "height": 1024, "aspect": "2:1", "tags": ["sunrise", "rose-gold", "pastel", "mist", "serene"], "scene": "Serene early sunrise sky dome transitioning smoothly from glowing rose-gold and champagne mist at the horizon to gentle powder-blue zenith, feathery glowing pink cloud ribbons drifting softly across the sky.", "job_id": "g_fafdf8f63810212219c4306d", "seam_mae_before": 3.52, "seam_mae_after": 0.96, "png_bytes": 2238279, "png_mb": 2.13, "webp_bytes": 104356, "webp_kb": 101.9, "webp_path": "assets/webp/03_Sakura_Dawn_And_Pastel/rose_gold_sunrise_mist.webp", "preview_path": "previews/03_Sakura_Dawn_And_Pastel/rose_gold_sunrise_mist.webp"}, {"id": 11, "category": "03_Sakura_Dawn_And_Pastel", "category_label": "Sakura Dawn & Pastel", "slug": "apricot_mint_twilight_dawn", "name": "Apricot & Mint Early Dawn", "width": 2048, "height": 1024, "aspect": "2:1", "tags": ["dawn", "apricot", "mint", "dreamy", "anime"], "scene": "Ethereal anime morning twilight dome blending pale mint-turquoise upper sky with warm apricot and soft lilac cloud layers above a tranquil pastel reflective horizon mist.", "job_id": "g_6fd1fceeefd707bc0f2ee3ad", "seam_mae_before": 2.66, "seam_mae_after": 0.89, "png_bytes": 2163685, "png_mb": 2.06, "webp_bytes": 123700, "webp_kb": 120.8, "webp_path": "assets/webp/03_Sakura_Dawn_And_Pastel/apricot_mint_twilight_dawn.webp", "preview_path": "previews/03_Sakura_Dawn_And_Pastel/apricot_mint_twilight_dawn.webp"}, {"id": 12, "category": "03_Sakura_Dawn_And_Pastel", "category_label": "Sakura Dawn & Pastel", "slug": "iridescent_pearl_cloud_dawn", "name": "Iridescent Pearl Cloud Dawn", "width": 2048, "height": 1024, "aspect": "2:1", "tags": ["pastel", "iridescent", "lavender", "dawn", "fantasy"], "scene": "Mother-of-pearl iridescent pastel anime sky dome filled with luminous opalescent lavender, soft blush pink, and pale gold morning clouds over calm silvery horizon mist.", "job_id": "g_a784009fb5bf10b2e9afe8c3", "seam_mae_before": 2.87, "seam_mae_after": 1.0, "png_bytes": 2310586, "png_mb": 2.2, "webp_bytes": 122046, "webp_kb": 119.2, "webp_path": "assets/webp/03_Sakura_Dawn_And_Pastel/iridescent_pearl_cloud_dawn.webp", "preview_path": "previews/03_Sakura_Dawn_And_Pastel/iridescent_pearl_cloud_dawn.webp"}, {"id": 13, "category": "04_Starry_Night_And_Aurora", "category_label": "Starry Night & Aurora", "slug": "tokyo_starry_milkyway_night", "name": "Starry Tokyo Milky Way Night", "width": 2048, "height": 1024, "aspect": "2:1", "tags": ["night", "stars", "milky-way", "tokyo", "comet"], "scene": "Deep luminous indigo and midnight-sapphire anime night sky dome bursting with crisp hand-painted star clusters, glowing violet-cyan Milky Way river, and a delicate glowing comet streak above a subtle warm distant Tokyo horizon glow.", "job_id": "g_a457456eea3905f86f310524", "seam_mae_before": 3.56, "seam_mae_after": 1.72, "png_bytes": 2762959, "png_mb": 2.63, "webp_bytes": 246898, "webp_kb": 241.1, "webp_path": "assets/webp/04_Starry_Night_And_Aurora/tokyo_starry_milkyway_night.webp", "preview_path": "previews/04_Starry_Night_And_Aurora/tokyo_starry_milkyway_night.webp"}, {"id": 14, "category": "04_Starry_Night_And_Aurora", "category_label": "Starry Night & Aurora", "slug": "aurora_mountain_twilight", "name": "Aurora Mountain Twilight", "width": 2048, "height": 1024, "aspect": "2:1", "tags": ["aurora", "night", "mountain", "emerald", "stars"], "scene": "Vivid emerald-green, turquoise, and soft magenta-violet anime aurora borealis ribbons sweeping gracefully across a starry deep navy twilight dome above a low distant misty mountain silhouette horizon and calm dark reflection lake.", "job_id": "g_aa3a5bbf61664caac0b68095", "seam_mae_before": 6.16, "seam_mae_after": 1.29, "png_bytes": 2656621, "png_mb": 2.53, "webp_bytes": 206342, "webp_kb": 201.5, "webp_path": "assets/webp/04_Starry_Night_And_Aurora/aurora_mountain_twilight.webp", "preview_path": "previews/04_Starry_Night_And_Aurora/aurora_mountain_twilight.webp"}, {"id": 15, "category": "04_Starry_Night_And_Aurora", "category_label": "Starry Night & Aurora", "slug": "silver_moon_midnight_clouds", "name": "Silver Moon Midnight Clouds", "width": 2048, "height": 1024, "aspect": "2:1", "tags": ["night", "moon", "midnight", "silver", "clouds"], "scene": "Glowing luminous pale-silver full moon high in a deep Prussian-blue anime midnight sky illuminating delicate translucent silver-rimmed clouds and twinkling constellations over a calm moonlit ocean horizon.", "job_id": "g_40e816d5dc24d2b26f13dbc6", "seam_mae_before": 3.47, "seam_mae_after": 1.4, "png_bytes": 2756548, "png_mb": 2.63, "webp_bytes": 225894, "webp_kb": 220.6, "webp_path": "assets/webp/04_Starry_Night_And_Aurora/silver_moon_midnight_clouds.webp", "preview_path": "previews/04_Starry_Night_And_Aurora/silver_moon_midnight_clouds.webp"}, {"id": 16, "category": "04_Starry_Night_And_Aurora", "category_label": "Starry Night & Aurora", "slug": "meteor_shower_sapphire_dome", "name": "Meteor Shower Sapphire Dome", "width": 2048, "height": 1024, "aspect": "2:1", "tags": ["night", "meteor", "shooting-stars", "sapphire", "shinkai"], "scene": "Enchanting deep sapphire-to-violet late twilight anime sky dome with luminous falling shooting star trails, sparkling starlight nebula dust, and soft dark indigo horizon clouds over calm dark water.", "job_id": "g_876783a36ab4867ad39fdd5c", "seam_mae_before": 2.26, "seam_mae_after": 1.46, "png_bytes": 2614937, "png_mb": 2.49, "webp_bytes": 182040, "webp_kb": 177.8, "webp_path": "assets/webp/04_Starry_Night_And_Aurora/meteor_shower_sapphire_dome.webp", "preview_path": "previews/04_Starry_Night_And_Aurora/meteor_shower_sapphire_dome.webp"}, {"id": 17, "category": "05_Cyberpunk_Storm_And_Twilight", "category_label": "Cyberpunk Storm & Twilight", "slug": "neon_cyberpunk_storm_clouds", "name": "Neon Cyberpunk Storm Clouds", "width": 2048, "height": 1024, "aspect": "2:1", "tags": ["cyberpunk", "neon", "storm", "magenta", "cyan"], "scene": "Moody anime cyberpunk dusk sky dome with dramatic layered dark indigo thunderheads underlit by distant electric magenta, neon cyan, and warm amber city horizon light glow across misty rain haze.", "job_id": "g_b9d0c85fdb72167c0b8b4642", "seam_mae_before": 1.82, "seam_mae_after": 0.88, "png_bytes": 2221269, "png_mb": 2.12, "webp_bytes": 126734, "webp_kb": 123.8, "webp_path": "assets/webp/05_Cyberpunk_Storm_And_Twilight/neon_cyberpunk_storm_clouds.webp", "preview_path": "previews/05_Cyberpunk_Storm_And_Twilight/neon_cyberpunk_storm_clouds.webp"}, {"id": 18, "category": "05_Cyberpunk_Storm_And_Twilight", "category_label": "Cyberpunk Storm & Twilight", "slug": "electric_violet_supercell", "name": "Electric Violet Storm Supercell", "width": 2048, "height": 1024, "aspect": "2:1", "tags": ["storm", "violet", "lightning", "dramatic", "cyberpunk"], "scene": "Dramatic stylized anime evening storm dome with sweeping slate-violet rain clouds, glowing distant lavender lightning illumination deep inside the cloud deck, calm dark misty horizon glow.", "job_id": "g_36212b7101fa4944e2050e76", "seam_mae_before": 4.33, "seam_mae_after": 0.83, "png_bytes": 2140693, "png_mb": 2.04, "webp_bytes": 116558, "webp_kb": 113.8, "webp_path": "assets/webp/05_Cyberpunk_Storm_And_Twilight/electric_violet_supercell.webp", "preview_path": "previews/05_Cyberpunk_Storm_And_Twilight/electric_violet_supercell.webp"}, {"id": 19, "category": "05_Cyberpunk_Storm_And_Twilight", "category_label": "Cyberpunk Storm & Twilight", "slug": "twilight_ocean_cobalt_amber", "name": "Twilight Ocean Cobalt & Amber", "width": 2048, "height": 1024, "aspect": "2:1", "tags": ["twilight", "blue-hour", "ocean", "cobalt", "shinkai"], "scene": "Classic Makoto Shinkai blue-hour twilight sky dome transitioning from rich glowing amber-coral along the distant ocean horizon to deep velvety royal blue and first evening stars at zenith with dramatic silhouette clouds.", "job_id": "g_e88bb0980705947ec8848c58", "seam_mae_before": 6.17, "seam_mae_after": 1.21, "png_bytes": 2572694, "png_mb": 2.45, "webp_bytes": 192346, "webp_kb": 187.8, "webp_path": "assets/webp/05_Cyberpunk_Storm_And_Twilight/twilight_ocean_cobalt_amber.webp", "preview_path": "previews/05_Cyberpunk_Storm_And_Twilight/twilight_ocean_cobalt_amber.webp"}, {"id": 20, "category": "05_Cyberpunk_Storm_And_Twilight", "category_label": "Cyberpunk Storm & Twilight", "slug": "rain_clearing_teal_coral", "name": "Rain-Clearing Teal & Coral Dusk", "width": 2048, "height": 1024, "aspect": "2:1", "tags": ["twilight", "rain", "teal", "coral", "moody"], "scene": "Post-rain anime evening sky dome with parting slate-teal storm clouds revealing glowing pastel coral and turquoise sky breaks, fresh luminous mist over a calm glassy horizon.", "job_id": "g_769c9f9cc6d4696796be56cd", "seam_mae_before": 5.77, "seam_mae_after": 1.03, "png_bytes": 2372514, "png_mb": 2.26, "webp_bytes": 187948, "webp_kb": 183.5, "webp_path": "assets/webp/05_Cyberpunk_Storm_And_Twilight/rain_clearing_teal_coral.webp", "preview_path": "previews/05_Cyberpunk_Storm_And_Twilight/rain_clearing_teal_coral.webp"}]};
+    const ZIPS = {"webp": {"filename": "aiboom-anime-skyboxes-2k-webp-web-v1.0.0.zip", "bytes": 5600924, "mb": 5.34, "files": 29}, "png": {"filename": "aiboom-anime-skyboxes-2k-png-unity-blender-v1.0.0.zip", "bytes": 50099871, "mb": 47.78, "files": 29}, "complete": {"filename": "aiboom-anime-skyboxes-2k-complete-png-webp-v1.0.0.zip", "bytes": 53469938, "mb": 50.99, "files": 49}};
+    const RELEASE_BASE = "https://github.com/tenlyra-ai/aiboom-anime-skyboxes-2k-cc0/releases/download/v1.0.0";
+
+    let activeCat = "all";
+    let query = "";
+    let panX = 0;
+    let autoPan = true;
+    let isDragging = false;
+    let lastClientX = 0;
+    let rafId = null;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    function renderDownloads() {
+      const el = document.getElementById("downloadStrip");
+      const btns = [
+        { key: "complete", label: "Download Complete PNG + WebP + Engine ZIP", primary: true },
+        { key: "png", label: "2K PNG Unity/Blender ZIP", primary: false },
+        { key: "webp", label: "2K WebP Web/Three.js ZIP", primary: false },
+      ];
+      el.innerHTML = btns.map(b => {
+        const z = ZIPS[b.key];
+        if (!z) return "";
+        return `<a class="btn ${b.primary ? 'btn-primary' : ''}" href="${RELEASE_BASE}/${z.filename}">${b.label} (${z.mb} MB)</a>`;
+      }).join("");
+    }
+
+    function renderCatTabs() {
+      const wrap = document.getElementById("catTabs");
+      const allBtn = `<button class="tab ${activeCat === 'all' ? 'active' : ''}" data-cat="all">All (20)</button>`;
+      const catBtns = MANIFEST.categories.map(c =>
+        `<button class="tab ${activeCat === c.id ? 'active' : ''}" data-cat="${c.id}">${c.label} (4)</button>`
+      ).join("");
+      wrap.innerHTML = allBtn + catBtns;
+      wrap.querySelectorAll(".tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          renderCatTabs();
+          renderGrid();
+        });
+      });
+    }
+
+    function getFiltered() {
+      const q = query.trim().toLowerCase();
+      return MANIFEST.skyboxes.filter(item => {
+        if (activeCat !== "all" && item.category !== activeCat) return false;
+        if (q) {
+          const hay = (item.name + " " + item.slug + " " + item.category_label + " " + item.tags.join(" ")).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderGrid() {
+      const items = getFiltered();
+      document.getElementById("countNote").textContent = `Showing ${items.length} of ${MANIFEST.skyboxes.length} equirectangular anime skyboxes — click any dome to drag-pan 360° seamlessly`;
+      const grid = document.getElementById("galleryGrid");
+      grid.innerHTML = items.map(item => `
+        <article class="card">
+          <div class="thumb-wrap" data-id="${item.id}">
+            <img src="${item.preview_path}" alt="${item.name}" loading="lazy" decoding="async" />
+            <span class="pill-left">#${String(item.id).padStart(2, '0')}</span>
+            <span class="pill-right">360° 2:1</span>
+          </div>
+          <div class="card-body">
+            <div class="card-cat">${item.category_label}</div>
+            <div class="card-title">${item.name}</div>
+            <div class="card-meta">2048x1024 • WebP ${item.webp_kb} KB • PNG ${item.png_mb} MB</div>
+            <div class="card-actions">
+              <button class="btn-sm btn-sm-primary" data-preview="${item.id}">Interactive 360° Pan</button>
+              <a class="btn-sm" href="${item.webp_path}" download="${item.slug}_2k.webp">WebP 2K</a>
+              <a class="btn-sm" href="https://github.com/tenlyra-ai/aiboom-anime-skyboxes-2k-cc0/releases/tag/v1.0.0" target="_blank" rel="noopener">PNG 2K ZIP</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("[data-id], [data-preview]").forEach(el => {
+        el.addEventListener("click", () => {
+          const id = Number(el.dataset.id || el.dataset.preview);
+          openModal(MANIFEST.skyboxes.find(x => x.id === id));
+        });
+      });
+    }
+
+    const panoStage = document.getElementById("panoStage");
+    function updatePanoView() {
+      const h = panoStage.clientHeight || 480;
+      const tileW = h * 2;
+      panoStage.style.backgroundPosition = `${panX}px 0px`;
+      const deg = Math.round((((-panX % tileW) + tileW) % tileW) / tileW * 360);
+      document.getElementById("yawReadout").textContent = `Drag horizontally to pan 360° • Yaw: ${deg}°`;
+    }
+
+    function animatePan() {
+      if (document.getElementById("lightbox").classList.contains("open")) {
+        if (autoPan && !isDragging) {
+          panX -= 0.7;
+          updatePanoView();
+        }
+        rafId = requestAnimationFrame(animatePan);
+      }
+    }
+
+    function openModal(item) {
+      if (!item) return;
+      document.getElementById("modalCat").textContent = item.category_label;
+      document.getElementById("modalTitle").textContent = `#${String(item.id).padStart(2, '0')} ${item.name}`;
+      document.getElementById("modalScene").textContent = item.scene;
+      document.getElementById("modalMeta").textContent = `2048x1024 Equirectangular (2:1) • Seam MAE: ${item.seam_mae_after} • WebP ${item.webp_kb} KB • PNG ${item.png_mb} MB`;
+      document.getElementById("seamReadout").textContent = `2048x1024 • Seam Wrap MAE ${item.seam_mae_after}`;
+      const dl = document.getElementById("modalDownloadWebp");
+      dl.href = item.webp_path;
+      dl.download = `${item.slug}_2k_equirectangular.webp`;
+      document.getElementById("modalCode").textContent =
+`const loader = new THREE.TextureLoader();
+const tex = loader.load('${item.webp_path}');
+tex.mapping = THREE.EquirectangularReflectionMapping;
+tex.colorSpace = THREE.SRGBColorSpace;
+scene.background = tex;
+scene.environment = tex;`;
+
+      panoStage.style.backgroundImage = `url('${item.webp_path}')`;
+      panX = 0;
+      autoPan = true;
+      document.getElementById("toggleAutoPan").textContent = "Auto-Pan: ON";
+      document.getElementById("lightbox").classList.add("open");
+      updatePanoView();
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(animatePan);
+    }
+
+    function closeModal() {
+      document.getElementById("lightbox").classList.remove("open");
+      cancelAnimationFrame(rafId);
+    }
+
+    panoStage.addEventListener("pointerdown", e => {
+      isDragging = true;
+      lastClientX = e.clientX;
+      panoStage.setPointerCapture(e.pointerId);
+    });
+    panoStage.addEventListener("pointermove", e => {
+      if (!isDragging) return;
+      panX += (e.clientX - lastClientX);
+      lastClientX = e.clientX;
+      updatePanoView();
+    });
+    panoStage.addEventListener("pointerup", () => { isDragging = false; });
+    panoStage.addEventListener("pointercancel", () => { isDragging = false; });
+
+    document.getElementById("toggleAutoPan").addEventListener("click", () => {
+      autoPan = !autoPan;
+      document.getElementById("toggleAutoPan").textContent = `Auto-Pan: ${autoPan ? "ON" : "OFF"}`;
+    });
+    document.getElementById("jumpSeam").addEventListener("click", () => {
+      const h = panoStage.clientHeight || 480;
+      const tileW = h * 2;
+      // Place x=0/360 right in the center of the viewport!
+      panX = (panoStage.clientWidth / 2) - tileW;
+      autoPan = false;
+      document.getElementById("toggleAutoPan").textContent = "Auto-Pan: OFF";
+      updatePanoView();
+      showToast("Centered on 0° / 360° wrap seam");
+    });
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    document.getElementById("lightbox").addEventListener("click", e => {
+      if (e.target.id === "lightbox") closeModal();
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+    document.getElementById("copyCode").addEventListener("click", () => {
+      navigator.clipboard.writeText(document.getElementById("modalCode").textContent)
+        .then(() => showToast("Copied Three.js snippet"));
+    });
+    document.getElementById("searchInput").addEventListener("input", e => {
+      query = e.target.value;
+      renderGrid();
+    });
+
+    renderDownloads();
+    renderCatTabs();
+    renderGrid();
+  </script>
+</body>
+</html>
